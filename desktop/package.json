@@ -1,0 +1,43 @@
+{
+  "name": "yc-ai-desktop",
+  "productName": "YC AI",
+  "version": "1.0.0",
+  "description": "YC AI — Intelligent Internship Finder & Multi-Person Application Platform",
+  "main": "main.js",
+  "author": "Alex Example",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.example.ycai",
+    "productName": "YC AI",
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "YC AI"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "icon.png",
+      "icon.ico",
+      "../frontend/dist/**/*",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.3.0",
+    "electron-builder": "^26.18.0"
+  }
+}
